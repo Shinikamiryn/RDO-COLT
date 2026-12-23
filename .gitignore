@@ -1,0 +1,5 @@
+# Personal lobbies and codes: never commit these
+*.settings.json*
+*.rdolobby-tmp
+*.damaged-*
+Tests.exe

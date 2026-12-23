@@ -1,0 +1,100 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="RDO-COLT" Width="920" Height="690" MinWidth="780" MinHeight="600"
+        WindowStartupLocation="CenterScreen" Background="#171311" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <Grid Margin="20">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+    <Border Background="{DynamicResource Card}" CornerRadius="10" Padding="20,16">
+      <DockPanel>
+        <Ellipse x:Name="Dot" Width="16" Height="16" Margin="0,0,16,0" VerticalAlignment="Center"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="StatusTitle" FontSize="22" FontWeight="SemiBold"/>
+          <TextBlock x:Name="StatusSub" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Border x:Name="Banner" Grid.Row="1" Background="#3A2C14" BorderBrush="#E3B96B" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,12,0,0" Visibility="Collapsed">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="BannerYes" Margin="12,0,0,0"/>
+          <Button x:Name="BannerNo" Margin="8,0,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="BannerText" VerticalAlignment="Center"/>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Row="2" Margin="0,12">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource Card}" CornerRadius="10" Padding="12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button x:Name="NewLobby" Content="New lobby" Margin="0,0,0,8"/>
+            <Button x:Name="Join" Content="Join with an invite" Margin="0"/>
+          </StackPanel>
+          <TextBlock DockPanel.Dock="Top" Text="Where to play" FontWeight="SemiBold" Margin="8,4,0,10"/>
+          <ListBox x:Name="List" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Where to play">
+            <ListBox.ItemTemplate><DataTemplate>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding Tag}" Foreground="{DynamicResource Gold}" FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                <TextBlock Text="{Binding Icon}" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+              </DockPanel>
+            </DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Column="2" Background="{DynamicResource Card}" CornerRadius="10" Padding="20,16">
+        <Grid>
+          <DockPanel x:Name="Details">
+            <WrapPanel x:Name="LobbyButtons" DockPanel.Dock="Bottom" Margin="0,8,0,-8">
+              <Button x:Name="CopyInvite" Content="Copy invite"/>
+              <Button x:Name="Shortcut" Content="Desktop shortcut" ToolTip="An icon that switches to this lobby and starts the game"/>
+              <Button x:Name="Edit" Content="Edit"/>
+              <Button x:Name="NewCode" Content="New code" ToolTip="Shut out anyone who has the old code"/>
+              <Button x:Name="Delete" Content="Delete"/>
+            </WrapPanel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+              <StackPanel>
+                <TextBlock x:Name="Name" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                <WrapPanel Margin="0,0,0,8">
+                  <Button x:Name="Start" Content="Start Game" Style="{DynamicResource Primary}" Padding="26,10"/>
+                  <Button x:Name="Apply" Content="Apply" Padding="18,10" ToolTip="Set this without starting the game"/>
+                </WrapPanel>
+                <TextBlock x:Name="About" Foreground="{DynamicResource Muted}" Margin="0,4,0,0"/>
+                <StackPanel x:Name="LobbyInfo">
+                <TextBlock Text="Friend check" Style="{DynamicResource Label}"/>
+                <TextBlock x:Name="Match" FontFamily="Consolas" FontSize="20" Foreground="{DynamicResource Gold}"/>
+                <TextBlock Text="Your friend should see the same words. If they don't, send them a new invite." Style="{DynamicResource Label}" Margin="0,2,0,14"/>
+                <TextBlock Text="Lobby code" Style="{DynamicResource Label}"/>
+                <WrapPanel Margin="0,0,0,2">
+                  <TextBlock x:Name="Code" FontFamily="Consolas" FontSize="15" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                  <Button x:Name="ShowCode" Content="Show" Padding="10,4" Margin="0"/>
+                </WrapPanel>
+                <TextBlock x:Name="Weak" Text="This code is short, so strangers could end up using it too. New code makes a strong one." Foreground="{DynamicResource Gold}" FontSize="12" Margin="0,2,0,0"/>
+                <TextBlock x:Name="NotesLabel" Text="Notes" Style="{DynamicResource Label}" Margin="0,14,0,4"/>
+                <TextBlock x:Name="Notes"/>
+                </StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </DockPanel>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" Background="{DynamicResource Card}" CornerRadius="10" Padding="20,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="Restore" Content="Restore original file" Margin="12,0,0,0"/>
+          <Button x:Name="Folder" Content="Change folder" Margin="8,0,0,0"/>
+        </StackPanel>
+        <StackPanel VerticalAlignment="Center">
+          <CheckBox x:Name="AutoPublic" Content="Go back to public a minute after I close the game"/>
+          <TextBlock x:Name="GamePath" Style="{DynamicResource Label}" Margin="0,6,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>
