@@ -1,0 +1,17 @@
+# Publishes a release when a version tag such as v1.0.0 is pushed.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" RDO-COLT.exe README.txt --verify-tag --title "RDO-COLT $TAG" --notes-file .github/release-notes.md

@@ -21,8 +21,8 @@ using IOPath = System.IO.Path;
 [assembly: AssemblyTitle("RDO-COLT")]
 [assembly: AssemblyProduct("RDO-COLT")]
 [assembly: AssemblyDescription("Red Dead Online Custom Online Lobby Tool")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
 
 namespace RdoLobby
 {
